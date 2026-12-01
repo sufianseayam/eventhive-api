@@ -1,22 +1,36 @@
 import app from "./app";
-import {Pool } from "pg"
+import { Pool } from "pg";
+import config from "./config/env";
+import { initDb } from "./config/db";
 
-const PORT=process.env.PORT || 8000
+const PORT = Number(config.port) || 8000;
 
-const startServer=()=>{
+export const pool = new Pool({
+    connectionString: config.connection_string,
+});
 
-    try {
-        app.listen(PORT,()=>{
-    console.log(`server is listening on port : ${PORT}`);
-    const pool=new Pool({
-        connectionString:"postgresql://neondb_owner:npg_OWe3sf1HCGdr@ep-misty-boat-bivrfpxd.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-    })
-    console.log(pool);
-})
-    } catch (error) {
-        console.log("failed to connect server ",error);
-    }
 
-}
 
-startServer();
+
+export default initDb;
+
+
+
+
+
+export const startServer = async () => {
+    await initDb();
+
+    const server = app.listen(PORT, () => {
+        console.log(`Server is listening on port ${PORT}`);
+    });
+
+    server.on("error", (error) => {
+        console.error("Server failed to start:", error);
+    });
+};
+
+startServer().catch((error) => {
+    console.error("Failed to connect to the database:", error);
+    process.exit(1);
+});
