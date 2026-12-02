@@ -3,31 +3,21 @@ import { Pool } from "pg";
 import config from "./config/env";
 import { initDb } from "./config/db";
 
-const PORT = Number(config.port) || 8000;
+
 
 export const pool = new Pool({
     connectionString: config.connection_string,
 });
 
 
-
-
-export default initDb;
-
-
-
-
-
 export const startServer = async () => {
     await initDb();
 
-    const server = app.listen(PORT, () => {
-        console.log(`Server is listening on port ${PORT}`);
+    const server = app.listen(config.port, () => {
+        console.log(`Server is listening on port ${config.port}`);
     });
 
-    server.on("error", (error) => {
-        console.error("Server failed to start:", error);
-    });
+ 
 };
 
 startServer().catch((error) => {
