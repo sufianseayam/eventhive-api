@@ -72,6 +72,24 @@ const getAllEventsFromDB = async (search?: string) => {
     return result.rows;
 };
 
+const getEventByIdFromDB = async (eventId: number) => {
+    const result = await pool.query(
+        `SELECT
+            e.*,
+            json_build_object(
+                'id', u.id,
+                'name', u.name,
+                'email', u.email
+            ) AS organizer
+         FROM events AS e
+         INNER JOIN users AS u ON u.id = e.organizer_id
+         WHERE e.id = $1`,
+        [eventId],
+    );
+
+    return result.rows[0];
+};
+
 const updateEventInDB = async (
     eventId: number,
     organizerId: number,
@@ -303,6 +321,7 @@ const deleteEventFromDB = async (
 export const eventService = {
     createEventIntoDB,
     getAllEventsFromDB,
+    getEventByIdFromDB,
     updateEventInDB,
     deleteEventFromDB,
 

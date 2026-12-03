@@ -12,7 +12,8 @@ const createBooking = async (
             req.body
         );
 
-        return res.status(result.statusCode).json(result);
+        const { statusCode, ...response } = result;
+        return res.status(statusCode).json(response);
 
     } catch (error) {
         next(error);
@@ -40,8 +41,38 @@ const getUserBookings = async (
     }
 };
 
+const cancelBooking = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const bookingId = Number(req.params.id);
+
+        // Validate booking ID
+        if (!Number.isInteger(bookingId) || bookingId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid booking ID",
+            });
+        }
+
+        const result = await bookingService.cancelBookingFromDB(
+            bookingId,
+            req.user!.id
+        );
+
+        const { statusCode, ...response } = result;
+        return res.status(statusCode).json(response);
+
+    } catch (error) {
+        next(error);
+    }
+};
+
 export const bookingController = {
     createBooking,
-    getUserBookings
+    getUserBookings,
+    cancelBooking
 
 };

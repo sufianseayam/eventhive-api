@@ -28,7 +28,7 @@ const loginIntoDb=async(payLoad: LoginPayload)=>{
 
   const user = await pool.query(
     `
-    SELECT * FROM users WHERE email=$1    
+    SELECT id, name, email, password, role FROM users WHERE email=$1
         `,
     [email],
   );
