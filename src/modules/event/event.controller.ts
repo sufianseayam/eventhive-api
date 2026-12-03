@@ -1,0 +1,111 @@
+
+import type { Request, Response, NextFunction } from "express";
+import { eventService } from "./event.service";
+
+const createEvent = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const organizerId = req.user!.id;
+
+        const result = await eventService.createEventIntoDB(
+            req.body,
+            organizerId
+        );
+
+        res.status(201).json({
+            success: true,
+            message: "Event created successfully",
+            data: result
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+const getAllEvents = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const search = req.query.search as string | undefined;
+
+        const result = await eventService.getAllEventsFromDB(search);
+
+        res.status(200).json({
+            success: true,
+            message: "Events retrieved successfully",
+            data: result,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+const updateEvent = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const eventId = Number(req.params.id);
+
+        // Validate event ID
+        if (!Number.isInteger(eventId) || eventId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid event ID",
+            });
+        }
+
+        const result = await eventService.updateEventInDB(
+            eventId,
+            req.user!.id,
+            req.body
+        );
+
+        return res.status(result.statusCode).json(result);
+
+    } catch (error) {
+        next(error);
+    }
+};
+const deleteEvent = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const eventId = Number(req.params.id);
+
+        // Validate event ID
+        if (!Number.isInteger(eventId) || eventId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid event ID",
+            });
+        }
+
+        const result = await eventService.deleteEventFromDB(
+            eventId,
+            req.user!.id
+        );
+
+        return res.status(result.statusCode).json(result);
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+export const eventController = {
+    createEvent,
+    getAllEvents,
+    updateEvent,
+      deleteEvent,
+};
