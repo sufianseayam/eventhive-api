@@ -7,6 +7,5 @@ app.use(cors({origin:"http://localhost:8000"}))
 app.use(express.json())
 
 app.use("/api/v1/auth",user_route)
-app.use("/api/v1/auth",user_route)
 
 export default app;

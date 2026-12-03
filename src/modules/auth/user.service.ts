@@ -1,7 +1,17 @@
 import { pool } from "../../server";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-const createUserIntoDb=async(payLoad:any)=>{
+import config from "../../config/env";
+import type { LoginPayload, SignupPayload, UserRole } from "./user.interface";
+
+export class InvalidCredentialsError extends Error {
+    constructor() {
+        super("Invalid credentials");
+        this.name = "InvalidCredentialsError";
+    }
+}
+
+const createUserIntoDb=async(payLoad: SignupPayload)=>{
     const {name,email,password,role}=payLoad
     const hashPassword = await bcrypt.hash(password, 10);
 
@@ -13,7 +23,7 @@ const createUserIntoDb=async(payLoad:any)=>{
        return result
 
 }
-const loginIntoDb=async(payLoad:{email:string,password:string})=>{
+const loginIntoDb=async(payLoad: LoginPayload)=>{
       const { email, password } = payLoad;
 
   const user = await pool.query(
@@ -23,30 +33,38 @@ const loginIntoDb=async(payLoad:{email:string,password:string})=>{
     [email],
   );
     if (user.rowCount === 0) {
-    throw new Error("Invalid credentials!!");
+    throw new InvalidCredentialsError();
   }
 
     const matchPassword = await bcrypt.compare(password, user.rows[0].password);
 
       if (!matchPassword) {
-    throw new Error("Invalid credentials!!");
+    throw new InvalidCredentialsError();
   }
   const jwtPayload = {
     id: user.rows[0].id,
-    email: user.rows[0].email,
-    name: user.rows[0].role,
+    role: user.rows[0].role as UserRole,
   };
-    const token = jwt.sign(jwtPayload, "erkhgfaskergfgileau", {
-    expiresIn: "1d",
+    const token = jwt.sign(jwtPayload, config.jwt_secret, {
+    expiresIn: config.jwt_expire,
   });
 delete user.rows[0].password;
   return { token, user: user.rows[0] };
 
 }
 
+const getAllUsers = async () => {
+    const result = await pool.query(`
+        SELECT id, name, email, role, created_at, updated_at
+        FROM users
+        ORDER BY id
+    `);
+    return result.rows;
+};
 
 
 export const authService={
     createUserIntoDb,
-    loginIntoDb
+    loginIntoDb,
+    getAllUsers
 }
