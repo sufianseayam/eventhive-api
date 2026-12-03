@@ -3,7 +3,7 @@ import { Router } from "express";
 
 
 import { eventController } from "./event.controller";
-import auth from "../../middlewares/auth";
+import auth from "../../middlewares/auth.middlewere";
 import authorize from "../../middlewares/authorize.middlewere";
 import { validateUpdateEvent } from "./event.validation";
 
