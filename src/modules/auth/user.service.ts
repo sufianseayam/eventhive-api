@@ -36,11 +36,11 @@ const loginIntoDb=async(payLoad:{email:string,password:string})=>{
     email: user.rows[0].email,
     name: user.rows[0].role,
   };
-    const accessToken = jwt.sign(jwtPayload, "erkhgfaskergfgileau", {
+    const token = jwt.sign(jwtPayload, "erkhgfaskergfgileau", {
     expiresIn: "1d",
   });
-
-  return { accessToken, user: user.rows[0] };
+delete user.rows[0].password;
+  return { token, user: user.rows[0] };
 
 }
 

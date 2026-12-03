@@ -65,7 +65,7 @@ const loginUser=async(req:Request, res:Response)=>{
        const result =await authService.loginIntoDb(req.body)
      res.status(200).json({
       success: true,
-      message: "User login successfully!",
+      message: "Login successful ",
       data: result,
     });
  } catch (error:any) {
@@ -80,4 +80,5 @@ const loginUser=async(req:Request, res:Response)=>{
 export const userController={
     signupUser,
     loginUser
+
 }
