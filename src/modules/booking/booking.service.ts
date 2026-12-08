@@ -1,6 +1,6 @@
 
-import { pool } from "../../server";
-import { ICreateBooking } from "./booking.interface";
+import { pool } from "../../config/db.js";
+import { ICreateBooking } from "./booking.interface.js";
 
 const createBookingInDB = async (
     attendeeId: number,

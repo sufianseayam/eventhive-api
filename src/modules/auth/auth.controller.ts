@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { authService, InvalidCredentialsError } from './auth.service';
+import { authService, InvalidCredentialsError } from './auth.service.js';
 
 
 const signupUser=async(req:Request,res:Response)=>{

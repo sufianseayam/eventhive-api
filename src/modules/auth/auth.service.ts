@@ -1,8 +1,8 @@
-import { pool } from "../../server";
+import { pool } from "../../config/db.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import config from "../../config/env";
-import type { LoginPayload, SignupPayload, UserRole } from "./auth.interface";
+import config from "../../config/env.js";
+import type { LoginPayload, SignupPayload, UserRole } from "./auth.interface.js";
 
 export class InvalidCredentialsError extends Error {
     constructor() {

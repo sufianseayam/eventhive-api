@@ -1,9 +1,18 @@
 
-import { pool } from "../server";
+import { Pool } from "pg";
+import config from "./env.js";
 
-export const initDb = async () => {
-    try {
-        await pool.query(`
+export const pool = new Pool({
+    connectionString: config.connection_string,
+});
+
+let initialization: Promise<void> | undefined;
+
+export const initDb = (): Promise<void> => {
+    if (!initialization) {
+        initialization = (async () => {
+            try {
+                await pool.query(`
             CREATE TABLE IF NOT EXISTS users (
                 id SERIAL PRIMARY KEY,
                 name VARCHAR(255) NOT NULL,
@@ -57,12 +66,17 @@ CREATE TABLE IF NOT EXISTS bookings (
 );
   
 
-        `);
+                `);
 
-        console.log("Database tables created successfully!");
+                console.log("Database tables created successfully!");
 
-    } catch (error) {
-        console.error("Database initialization failed:", error);
-        throw error;
+            } catch (error) {
+                initialization = undefined;
+                console.error("Database initialization failed:", error);
+                throw error;
+            }
+        })();
     }
+
+    return initialization;
 };

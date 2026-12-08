@@ -3,10 +3,10 @@ import { Router } from "express";
 
 
 
-import { validateBooking } from "./booking.validation";
-import { bookingController } from "./booking.controller";
-import auth from "../../middleware/auth.middleware";
-import authorize from "../../middleware/authorize.middleware";
+import { validateBooking } from "./booking.validation.js";
+import { bookingController } from "./booking.controller.js";
+import auth from "../../middleware/auth.middleware.js";
+import authorize from "../../middleware/authorize.middleware.js";
 
 const router = Router();
 

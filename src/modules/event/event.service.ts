@@ -1,8 +1,8 @@
 
 
-import { pool } from "../../server";
-import { ICreateEvent } from "./event.interface";
-import { IUpdateEvent } from "./event.interface";
+import { pool } from "../../config/db.js";
+import { ICreateEvent } from "./event.interface.js";
+import { IUpdateEvent } from "./event.interface.js";
 
 const createEventIntoDB = async (
     payload: ICreateEvent,

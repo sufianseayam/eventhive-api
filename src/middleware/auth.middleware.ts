@@ -1,8 +1,8 @@
 import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
-import config from "../config/env";
-import { pool } from "../server";
-import type { UserRole } from "../modules/auth/auth.interface";
+import config from "../config/env.js";
+import { pool } from "../config/db.js";
+import type { UserRole } from "../modules/auth/auth.interface.js";
 
 const auth: RequestHandler = async (req, res, next) => {
     const authorization = req.get("authorization");

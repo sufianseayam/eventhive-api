@@ -1,20 +1,13 @@
-import app from "./app";
-import { Pool } from "pg";
-import config from "./config/env";
-import { initDb } from "./config/db";
-
-
-
-export const pool = new Pool({
-    connectionString: config.connection_string,
-});
+import app from "./app.js";
+import { initDb } from "./config/db.js";
+export { pool } from "./config/db.js";
 
 
 export const startServer = async () => {
     await initDb();
 
-    const server = app.listen(config.port, () => {
-        console.log(`Server is listening on port ${config.port}`);
+    const server = app.listen(process.env.PORT || 8000, () => {
+        console.log(`Server is listening on port ${process.env.PORT || 8000}`);
     });
 
  

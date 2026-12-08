@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { bookingService } from "./booking.service";
+import { bookingService } from "./booking.service.js";
 
 const createBooking = async (
     req: Request,

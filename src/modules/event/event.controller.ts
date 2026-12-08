@@ -1,6 +1,6 @@
 
 import type { Request, Response, NextFunction } from "express";
-import { eventService } from "./event.service";
+import { eventService } from "./event.service.js";
 
 const createEvent = async (
     req: Request,

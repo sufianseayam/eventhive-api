@@ -15,3 +15,6 @@
 
 secrets/
 credentials/
+.vercel
+node_modules/
+dist/
