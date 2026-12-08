@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import type { UserRole } from "../modules/auth/user.interface";
+import type { UserRole } from "../modules/auth/auth.interface";
 
 const authorize = (...allowedRoles: UserRole[]): RequestHandler =>
     (req, res, next) => {

@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
 import config from "../config/env";
 import { pool } from "../server";
-import type { UserRole } from "../modules/auth/user.interface";
+import type { UserRole } from "../modules/auth/auth.interface";
 
 const auth: RequestHandler = async (req, res, next) => {
     const authorization = req.get("authorization");

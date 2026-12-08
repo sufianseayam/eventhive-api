@@ -100,7 +100,6 @@ const updateEventInDB = async (
     try {
         await client.query("BEGIN");
 
-        // 1. Find the event and lock its row
         const eventResult = await client.query(
             `SELECT id, organizer_id
              FROM events
@@ -119,7 +118,6 @@ const updateEventInDB = async (
             };
         }
 
-        // 2. Check event ownership
         const event = eventResult.rows[0];
 
         if (Number(event.organizer_id) !== organizerId) {
@@ -132,7 +130,6 @@ const updateEventInDB = async (
             };
         }
 
-        // 3. Whitelist allowed database columns
         const allowedColumns: Record<keyof IUpdateEvent, string> = {
             title: "title",
             description: "description",
@@ -146,7 +143,6 @@ const updateEventInDB = async (
         const values: (string | number)[] = [];
         const setParts: string[] = [];
 
-        // 4. Build dynamic SET query
         for (const key of Object.keys(payload) as (keyof IUpdateEvent)[]) {
             const column = allowedColumns[key];
             const value = payload[key];
@@ -157,7 +153,7 @@ const updateEventInDB = async (
             setParts.push(`${column} = $${values.length}`);
         }
 
-        // 5. If total_seats is updated, calculate available seats
+       
         if (payload.total_seats !== undefined) {
             const bookingResult = await client.query(
                 `SELECT COALESCE(SUM(tickets_booked), 0)::int AS sold_tickets
@@ -192,17 +188,14 @@ const updateEventInDB = async (
             );
         }
 
-        // 6. Update timestamp
         setParts.push("updated_at = NOW()");
 
-        // 7. Add event ID and organizer ID
         values.push(eventId);
         const eventIdPosition = values.length;
 
         values.push(organizerId);
         const organizerIdPosition = values.length;
 
-        // 8. Execute dynamic UPDATE query
         const updateQuery = `
             UPDATE events
             SET ${setParts.join(", ")}
@@ -239,7 +232,6 @@ const deleteEventFromDB = async (
     try {
         await client.query("BEGIN");
 
-        // 1. Check whether event exists and lock the row
         const eventResult = await client.query(
             `SELECT id, organizer_id
              FROM events
@@ -258,7 +250,6 @@ const deleteEventFromDB = async (
             };
         }
 
-        // 2. Check event ownership
         const event = eventResult.rows[0];
 
         if (Number(event.organizer_id) !== organizerId) {
@@ -271,7 +262,6 @@ const deleteEventFromDB = async (
             };
         }
 
-        // 3. Check for confirmed bookings
         const bookingResult = await client.query(
             `SELECT id
              FROM bookings
@@ -291,8 +281,6 @@ const deleteEventFromDB = async (
             };
         }
 
-        // 4. Delete event
-        // Cancelled bookings will be deleted through ON DELETE CASCADE
         await client.query(
             `DELETE FROM events
              WHERE id = $1

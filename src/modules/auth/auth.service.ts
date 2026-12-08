@@ -2,7 +2,7 @@ import { pool } from "../../server";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import config from "../../config/env";
-import type { LoginPayload, SignupPayload, UserRole } from "./user.interface";
+import type { LoginPayload, SignupPayload, UserRole } from "./auth.interface";
 
 export class InvalidCredentialsError extends Error {
     constructor() {
